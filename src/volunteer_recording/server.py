@@ -274,6 +274,14 @@ async def root_get() -> AsyncIterator[str]:
     )
 
 
+@app.get("/about")
+async def handle_about_get() -> AsyncIterator[str]:
+    """Handle about page GET request."""
+    return await stream_template(
+        "about.html.jinja",
+    )
+
+
 class SelectUserType(Enum):
     """Select user type."""
 

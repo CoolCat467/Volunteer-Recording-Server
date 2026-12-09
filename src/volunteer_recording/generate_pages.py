@@ -35,6 +35,8 @@ from volunteer_recording import htmlgen, server
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+REPO_TITLE: Final = "Volunteer-Recording-Server"
+
 MODULE: Final = Path(__file__).absolute().parent
 SOURCE_ROOT: Final = MODULE.parent.parent
 
@@ -42,6 +44,16 @@ TEMPLATE_FOLDER: Final = MODULE / "templates"
 TEMPLATE_FUNCTIONS: dict[Path, Callable[[], str]] = {}
 STATIC_FOLDER: Final = MODULE / "static"
 STATIC_FUNCTIONS: dict[Path, Callable[[], str]] = {}
+
+
+def get_author_link() -> str:
+    """Return github author link."""
+    return f"https://github.com/{server.__author__}"
+
+
+def get_repo_link() -> str:
+    """Return github repository link."""
+    return f"{get_author_link()}/{REPO_TITLE}"
 
 
 def save_content(path: Path, content: str) -> None:
@@ -222,6 +234,11 @@ def generate_style_css() -> str:
                 border=("2px", "solid", "limegreen"),
             ),
             htmlgen.css(
+                ".plain-link",
+                color="inherit",
+                text_decoration="none",
+            ),
+            htmlgen.css(
                 "@media (prefers-color-scheme: dark)",
                 htmlgen.css(
                     "body",
@@ -290,7 +307,9 @@ def base_template() -> str:
         ),
     )
 
-    footer = f"{server.__title__} v{server.__version__} © {server.__author__}"
+    about_link = htmlgen.create_link("/about", "About this project")
+
+    footer = f"{server.__title__} v{server.__version__} © {server.__author__} - {about_link}"
 
     body_data = "\n".join(
         (
@@ -316,10 +335,14 @@ def base_template() -> str:
                 "footer",
                 "\n".join(
                     (
-                        htmlgen.wrap_tag(
-                            "i",
-                            "If you're reading this, the web server was installed correctly.™",
-                            block=False,
+                        htmlgen.create_link(
+                            "https://xkcd.com/1493/",
+                            htmlgen.wrap_tag(
+                                "i",
+                                "If you're reading this, the web server was installed correctly.™",
+                                block=False,
+                            ),
+                            class_="plain-link",
                         ),
                         htmlgen.tag("hr"),
                         htmlgen.wrap_tag(
@@ -524,6 +547,57 @@ def template_return_footer(
         )
 
     return "\n".join(sections)
+
+
+@save_template_as("about")
+def generate_about() -> str:
+    """Generate /about GET page."""
+    author_sponsor_link_address = (
+        f"https://github.com/sponsors/{server.__author__}"
+    )
+
+    author_link = htmlgen.create_link(get_author_link(), "link")
+
+    project_link = htmlgen.create_link(get_repo_link(), "link")
+
+    project_issue_link = htmlgen.create_link(
+        f"{get_repo_link()}/issues",
+        "link",
+    )
+
+    author_sponsor_link = htmlgen.create_link(
+        author_sponsor_link_address,
+        "link",
+    )
+
+    html = "\n".join(
+        (
+            htmlgen.wrap_tag(
+                "p",
+                f"This is {server.__title__} v{server.__version__}, created by {server.__author__}. This project is licensed under the {server.__license__} license.",
+            ),
+            htmlgen.wrap_tag(
+                "p",
+                f"Author's GitHub account: {author_link}",
+            ),
+            htmlgen.wrap_tag(
+                "p",
+                f"This project on GitHub: {project_link}",
+            ),
+            htmlgen.wrap_tag(
+                "p",
+                f"Submit an issue: {project_issue_link}",
+            ),
+            htmlgen.wrap_tag(
+                "p",
+                f"Sponsor {server.__author__}'s work: {author_sponsor_link}",
+            ),
+            htmlgen.tag("br"),
+            htmlgen.jinja_super_block(),
+        ),
+    )
+
+    return template_return_footer(html, title="About this Project")
 
 
 @save_template_as("phone_input")

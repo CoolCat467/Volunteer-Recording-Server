@@ -101,6 +101,10 @@ button[type="submit"].red-border {
 button[type="submit"].green-border {
   border: 2px solid limegreen;
 }
+.plain-link {
+  color: inherit;
+  text-decoration: none;
+}
 @media (prefers-color-scheme: dark) {
   body {
     background-color: #181818;
