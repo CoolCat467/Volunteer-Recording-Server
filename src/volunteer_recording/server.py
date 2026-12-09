@@ -2552,6 +2552,18 @@ def add_unresolved_events_to_cache() -> None:
         unresolved_cache.add_event(user_id, event)
 
 
+async def read_databases() -> None:
+    """Read all database files into memory.
+
+    Mostly a debug tool, use a with block instead please.
+    """
+    async with trio.open_nursery() as nursery:
+        for _key, value in APP_DATA.items():
+            if not isinstance(value, Serializable):
+                continue
+            nursery.start_soon(value.load)
+
+
 async def write_databases() -> None:
     """Write all in-memory database contents to file."""
     async with trio.open_nursery() as nursery:
@@ -2619,6 +2631,27 @@ async def background_auto_close_intervals_midnight(
         await APP_DATA["calendar"].write_file()
 
 
+async def check_missing_stamps_all_records() -> None:
+    """Close all currently open intervals where the server wasn't running for auto close."""
+    print("Checking for end of day missing stamps for all records...")
+
+    calendar_db = APP_DATA["calendar"]
+
+    missing_count = 0
+    for day in calendar_db.get_all_recorded_days():
+        missing_count += end_of_day_check_missing_stamps(day)
+        await trio.lowlevel.checkpoint()
+
+    print(f"{missing_count} checkout stamps were missing.")
+
+    if missing_count:
+        print(
+            "Writing in-memory database contents to file. Please do not turn off the power...",
+        )
+        await write_databases()
+        print("Save complete.")
+
+
 async def async_run_server(
     serve_partial: partial[Coroutine[Any, Any, None]],
 ) -> None:
@@ -2644,6 +2677,7 @@ async def async_run_server(
             nursery.start_soon(serve_partial)
             nursery.start_soon(background_write_database)
             nursery.start_soon(background_auto_close_intervals_midnight)
+            nursery.start_soon(check_missing_stamps_all_records)
 
             add_unresolved_events_to_cache()
 

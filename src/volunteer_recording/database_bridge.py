@@ -790,6 +790,13 @@ class CalendarDatabase(Database[Calendar]):
             if event is not None:
                 yield user_id, event
 
+    def get_all_recorded_days(self) -> set[dt.date]:
+        """Return a set of all days with records."""
+        days: set[dt.date] = set()
+        for user_calendar in self:
+            days |= set(user_calendar.days)
+        return days
+
 
 class PasswordDatabase(MappingDatabase[int, str]):
     """Database of password records."""
