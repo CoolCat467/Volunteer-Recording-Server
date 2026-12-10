@@ -2035,6 +2035,8 @@ async def handle_admin_create_category_get() -> AsyncIterator[str]:
         creating=True,
         # autofill_title=category.title,
         # autofill_retired=category.retired,
+        # Always allowed to retire a new record.
+        allowed_retire=True,
     )
 
 
@@ -2645,8 +2647,10 @@ async def check_missing_stamps_all_records() -> None:
 
     calendar_db = APP_DATA["calendar"]
 
+    today = dt.date.today()
+
     missing_count = 0
-    for day in calendar_db.get_all_recorded_days():
+    for day in calendar_db.get_all_recorded_days() - {today}:
         missing_count += end_of_day_check_missing_stamps(day)
         await trio.lowlevel.checkpoint()
 
