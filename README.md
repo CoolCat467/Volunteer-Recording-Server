@@ -81,17 +81,24 @@ tricky but it's doable, successfully tested in production, and completely free!
 1) Make sure your internet router is set to have the machine running
 the webserver to have a static ip address. This does not and should not be
 a publicly accessible ip address.
-2) Create a free account with [duckdns](https://www.duckdns.org/)
+2) Create a free account with [duckdns](https://www.duckdns.org/). Write
+your duckdns token into a `duckdns.ini` file with
+`dns_duckdns_token=<YOUR TOKEN>`
 3) Add a domain with a name of your choice and set the ip to the static ip
 address of the machine running the webserver.
-4) Install certbot on the machine running the webserver.
-(https://certbot.eff.org/instructions)
-When it asks `software`, tell them `other`.
-For my installation, I ended up [installing it with pip](https://pypi.org/project/certbot/).
-5) Install the [certbot duckdns plugin](https://github.com/infinityofspace/certbot_dns_duckdns) for certbot
-6) Either run certbot from duckdns plugin's README or run [/scripts/cert_create.sh](https://github.com/CoolCat467/Volunteer-Recording-Server/blob/main/scripts/cert_create.sh) with your details.
-7) Setup autorenewal from [certbot wiki](https://eff-certbot.readthedocs.io/en/latest/using.html#setting-up-automated-renewal) or look at [/scripts/cert_renew.sh](https://github.com/CoolCat467/Volunteer-Recording-Server/blob/main/scripts/cert_renew.sh)
-8) Uncomment SSL lines in the webserver configuration file (see section above) and edit as needed for your particular setup.
+4) Install [certbot](https://pypi.org/project/certbot/) and the [certbot
+duckdns plugin](https://github.com/infinityofspace/certbot_dns_duckdns)
+by installing the project with the `[ssl_certs]` extra (ie `uv pip
+install -e .[ssl_certs]`).
+5) Either run certbot from duckdns plugin's README or run
+[/scripts/cert_create.sh](https://github.com/CoolCat467/Volunteer-Recording-Server/blob/main/scripts/cert_create.sh)
+with your details.
+6) Setup autorenewal from [certbot
+wiki](https://eff-certbot.readthedocs.io/en/latest/using.html#setting-up-automated-renewal)
+or look at
+[/scripts/cert_renew.sh](https://github.com/CoolCat467/Volunteer-Recording-Server/blob/main/scripts/cert_renew.sh)
+7) Uncomment SSL lines in the webserver configuration file (see section
+above) and edit as needed for your particular setup.
 
 
 ### Links

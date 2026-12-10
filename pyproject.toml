@@ -34,8 +34,6 @@ dependencies = [
     "quart-trio>=0.13.0",
     "trio>=0.35.0",
     "Werkzeug>=3.1.9",
-    'exceptiongroup >= 1.3.1; python_version < "3.11"',
-    'tomli >= 2.5.0; python_version < "3.11"',
     "python-dotenv>=1.2.4",
     "platformdirs>=4.14.5",
     "orjson>=3.13.0",
@@ -53,6 +51,10 @@ version = {attr = "volunteer_recording.server.__version__"}
 volunteer_recording_server = "volunteer_recording:run"
 
 [project.optional-dependencies]
+ssl_certs = [
+    "certbot>=5.11.0",
+    "certbot-dns-duckdns>=1.0.0",
+]
 tests = [
     "pytest>=9.0.2",
     "pytest-cov>=7.0.0",
