@@ -168,6 +168,12 @@ def generate_style_css() -> str:
                 white_space="nowrap",
             ),
             htmlgen.css(
+                ".button_group",
+                display="flex",
+                flex_wrap="wrap",
+                gap="0.5rem",
+            ),
+            htmlgen.css(
                 (
                     'input[type="submit"]',
                     'button[type="submit"]',
@@ -179,6 +185,8 @@ def generate_style_css() -> str:
                 margin_left="0.5rem",
                 margin_right="0.5rem",
                 min_width="min-content",
+                text_decoration="none",
+                color="inherit",
             ),
             htmlgen.css(
                 (
@@ -747,9 +755,11 @@ def generate_select_user_get() -> str:
         (
             user_list_or_message,
             htmlgen.tag("br"),
-            htmlgen.jinja_super_block(),
-            back_link,
-            create_new_user_section,
+            htmlgen.wrap_tag(
+                "div",
+                f"{htmlgen.jinja_super_block()}\n{back_link}\n{create_new_user_section}",
+                class_="button_group",
+            ),
         ),
     )
 
@@ -868,9 +878,11 @@ def generate_create_user_get() -> str:
         (
             htmlgen.wrap_tag("table", input_fields_rows),
             htmlgen.tag("br"),
-            htmlgen.jinja_super_block(),
-            back_link,
-            submit_button,
+            htmlgen.wrap_tag(
+                "div",
+                f"{htmlgen.jinja_super_block()}\n{back_link}\n{submit_button}",
+                class_="button_group",
+            ),
         ),
     )
 
@@ -912,8 +924,11 @@ def generate_checkout_select_category() -> str:
                     "not category.retired",
                 ),
                 htmlgen.tag("br"),
-                htmlgen.jinja_super_block(),
-                back_link,
+                htmlgen.wrap_tag(
+                    "div",
+                    f"{htmlgen.jinja_super_block()}\n{back_link}",
+                    class_="button_group",
+                ),
             ),
         ),
     )
@@ -1038,9 +1053,11 @@ def generate_prompt_password_get() -> str:
             password_field_block,
             htmlgen.tag("br"),
             htmlgen.tag("br"),
-            htmlgen.jinja_super_block(),
-            back_link,
-            submit_button,
+            htmlgen.wrap_tag(
+                "div",
+                f"{htmlgen.jinja_super_block()}\n{back_link}\n{submit_button}",
+                class_="button_group",
+            ),
         ),
     )
 
@@ -1360,8 +1377,11 @@ def admin_view_time_interval_get() -> str:
             time_interval_records_section,
             htmlgen.tag("br"),
             hours_per_user_categories_tables,
-            htmlgen.jinja_super_block(),
-            export_csv_link,
+            htmlgen.wrap_tag(
+                "div",
+                f"{htmlgen.jinja_super_block()}\n{export_csv_link}",
+                class_="button_group",
+            ),
         ),
     )
 
@@ -1445,7 +1465,11 @@ def admin_edit_entries_get() -> str:
         (
             link_list,
             htmlgen.tag("br"),
-            htmlgen.jinja_super_block(),
+            htmlgen.wrap_tag(
+                "div",
+                htmlgen.jinja_super_block(),
+                class_="button_group",
+            ),
         ),
     )
 
@@ -1470,8 +1494,11 @@ def generate_admin_edit_entries_select_user_get() -> str:
         (
             select_user_table,
             htmlgen.tag("br"),
-            htmlgen.jinja_super_block(),
-            back_link,
+            htmlgen.wrap_tag(
+                "div",
+                f"{htmlgen.jinja_super_block()}\n{back_link}",
+                class_="button_group",
+            ),
         ),
     )
 
@@ -1538,8 +1565,11 @@ def generate_admin_edit_entries_select_entry_get() -> str:
         (
             select_entry_table,
             htmlgen.tag("br"),
-            htmlgen.jinja_super_block(),
-            back_link,
+            htmlgen.wrap_tag(
+                "div",
+                f"{htmlgen.jinja_super_block()}\n{back_link}",
+                class_="button_group",
+            ),
         ),
     )
 
@@ -1857,10 +1887,11 @@ def generate_admin_configure_entry_get() -> str:
                 entry_information_table,
                 help_message,
                 htmlgen.tag("br"),
-                htmlgen.jinja_super_block(),
-                return_button,
-                permanently_delete_button,
-                submit_button,
+                htmlgen.wrap_tag(
+                    "div",
+                    f"{htmlgen.jinja_super_block()}\n{return_button}\n{permanently_delete_button}\n{submit_button}",
+                    class_="button_group",
+                ),
             ),
         ),
     )
@@ -1922,8 +1953,11 @@ def generate_admin_edit_categories_get() -> str:
             (
                 categories_table,
                 htmlgen.tag("br"),
-                htmlgen.jinja_super_block(),
-                create_new_category_link,
+                htmlgen.wrap_tag(
+                    "div",
+                    f"{htmlgen.jinja_super_block()}\n{create_new_category_link}",
+                    class_="button_group",
+                ),
             ),
         ),
     )
@@ -2000,9 +2034,11 @@ def generate_admin_edit_category_get() -> str:
             retired_section,
             htmlgen.tag("br"),
             htmlgen.tag("br"),
-            htmlgen.jinja_super_block(),
-            back_link,
-            submit_button,
+            htmlgen.wrap_tag(
+                "div",
+                f"{htmlgen.jinja_super_block()}\n{back_link}\n{submit_button}",
+                class_="button_group",
+            ),
         ),
     )
 
@@ -2084,7 +2120,11 @@ def generate_admin_edit_user_get() -> str:
         (
             user_table,
             htmlgen.tag("br"),
-            htmlgen.jinja_super_block(),
+            htmlgen.wrap_tag(
+                "div",
+                htmlgen.jinja_super_block(),
+                class_="button_group",
+            ),
         ),
     )
 
@@ -2204,9 +2244,11 @@ def generate_admin_edit_user_modify_user_get() -> str:
         (
             htmlgen.wrap_tag("table", input_fields_rows),
             htmlgen.tag("br"),
-            htmlgen.jinja_super_block(),
-            back_link,
-            submit_button,
+            htmlgen.wrap_tag(
+                "div",
+                f"{htmlgen.jinja_super_block()}\n{back_link}\n{submit_button}",
+                class_="button_group",
+            ),
         ),
     )
 
@@ -2287,9 +2329,11 @@ def generate_admin_edit_user_new_password_get() -> str:
             ),
             htmlgen.tag("br"),
             htmlgen.tag("br"),
-            htmlgen.jinja_super_block(),
-            back_link,
-            submit_button,
+            htmlgen.wrap_tag(
+                "div",
+                f"{htmlgen.jinja_super_block()}\n{back_link}\n{submit_button}",
+                class_="button_group",
+            ),
         ),
     )
 

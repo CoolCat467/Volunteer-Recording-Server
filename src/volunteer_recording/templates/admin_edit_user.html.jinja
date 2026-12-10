@@ -34,9 +34,11 @@
     </tr>
   </table>
   <br>
-  {{ super() -}}
-  <a href="{{ return_link }}" class="submit_button">Return to user list without saving</a>
-  <button type="submit">Save Changes</button>
+  <div class="button_group">
+    {{ super() -}}
+    <a href="{{ return_link }}" class="submit_button">Return to user list without saving</a>
+    <button type="submit">Save Changes</button>
+  </div>
 </form>
 {% endblock body %}
 {% block return_text scoped %}Sign out without saving{% endblock return_text %}

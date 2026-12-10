@@ -107,8 +107,10 @@
 </div>
 <br>
 {% endfor %}
-{{ super() -}}
-<a href="{{ export_link }}" class="submit_button">Export as CSV</a>
+<div class="button_group">
+  {{ super() -}}
+  <a href="{{ export_link }}" class="submit_button">Export as CSV</a>
+</div>
 {% endblock body %}
 {% block return_text scoped %}Sign out{% endblock return_text %}
 {% block return_link scoped %}/admin/signout{% endblock return_link %}

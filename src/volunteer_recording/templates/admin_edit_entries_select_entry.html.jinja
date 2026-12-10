@@ -22,8 +22,10 @@
     </tbody>
   </table>
   <br>
-  {{ super() -}}
-  <a href="/admin/edit-entries" class="submit_button">Return to edit entries panel</a>
+  <div class="button_group">
+    {{ super() -}}
+    <a href="/admin/edit-entries" class="submit_button">Return to edit entries panel</a>
+  </div>
 </form>
 {% endblock body %}
 {% block return_text scoped %}Sign out{% endblock return_text %}

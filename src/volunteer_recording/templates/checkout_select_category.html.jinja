@@ -9,7 +9,9 @@
     {% endfor %}
   </ul>
   <br>
-  {{ super() -}}
-  <a href="/checkout" class="submit_button">Back to select user</a>
+  <div class="button_group">
+    {{ super() -}}
+    <a href="/checkout" class="submit_button">Back to select user</a>
+  </div>
 </form>
 {% endblock body %}

@@ -6,8 +6,10 @@
     {% include 'input_user_data.html.jinja' %}
   </table>
   <br>
-  {{ super() -}}
-  <a href="{{ return_link }}" class="submit_button">Back to select user</a>
-  <button type="submit">Create user</button>
+  <div class="button_group">
+    {{ super() -}}
+    <a href="{{ return_link }}" class="submit_button">Back to select user</a>
+    <button type="submit">Create user</button>
+  </div>
 </form>
 {% endblock body %}

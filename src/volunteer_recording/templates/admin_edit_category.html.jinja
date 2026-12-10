@@ -13,13 +13,15 @@
   {% endif %}
   <br>
   <br>
-  {{ super() -}}
-  <a href="/admin/edit-categories" class="submit_button">Return to category list without saving</a>
-  <button type="submit">{% if creating %}
-  Create new category
-  {% else %}
-  Save changes
-  {% endif %}</button>
+  <div class="button_group">
+    {{ super() -}}
+    <a href="/admin/edit-categories" class="submit_button">Return to category list without saving</a>
+    <button type="submit">{% if creating %}
+    Create new category
+    {% else %}
+    Save changes
+    {% endif %}</button>
+  </div>
 </form>
 {% endblock body %}
 {% block return_text scoped %}Sign out without saving{% endblock return_text %}

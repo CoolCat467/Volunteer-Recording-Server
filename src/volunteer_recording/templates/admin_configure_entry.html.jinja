@@ -52,12 +52,14 @@
   <p>{{ help_message }}</p>
   {% endif %}
   <br>
-  {{ super() -}}
-  <a href="{{ return_link }}" class="submit_button">Return to {% if creating %}creat{% else %}resolv{% endif %}e entry panel without saving</a>
-  {% if not creating %}
-  <button type="submit" name="permanently_delete" class="red-border"><b>Permanently</b> delete entry</button>
-  {% endif %}
-  <button type="submit">{% if creating %}Create entry{% else %}Update entry and resolve{% endif %}</button>
+  <div class="button_group">
+    {{ super() -}}
+    <a href="{{ return_link }}" class="submit_button">Return to {% if creating %}creat{% else %}resolv{% endif %}e entry panel without saving</a>
+    {% if not creating %}
+    <button type="submit" name="permanently_delete" class="red-border"><b>Permanently</b> delete entry</button>
+    {% endif %}
+    <button type="submit">{% if creating %}Create entry{% else %}Update entry and resolve{% endif %}</button>
+  </div>
 </form>
 {% endblock body %}
 {% block return_text scoped %}Sign out{% endblock return_text %}

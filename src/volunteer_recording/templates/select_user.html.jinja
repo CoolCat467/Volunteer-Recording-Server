@@ -10,10 +10,12 @@
   <p>No users currently exist with this code.</p>
   {% endif %}
   <br>
-  {{ super() -}}
-  <a href="{{ return_link }}" class="submit_button">Enter a different code</a>
-  {% if create_new_user_link %}
-  <a href="{{ create_new_user_link }}" class="submit_button">Create a new user</a>
-  {% endif %}
+  <div class="button_group">
+    {{ super() -}}
+    <a href="{{ return_link }}" class="submit_button">Enter a different code</a>
+    {% if create_new_user_link %}
+    <a href="{{ create_new_user_link }}" class="submit_button">Create a new user</a>
+    {% endif %}
+  </div>
 </form>
 {% endblock body %}

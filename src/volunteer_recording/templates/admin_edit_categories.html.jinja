@@ -21,8 +21,10 @@
     </tbody>
   </table>
   <br>
-  {{ super() -}}
-  <a href="/admin/create-category" class="submit_button">Create new category</a>
+  <div class="button_group">
+    {{ super() -}}
+    <a href="/admin/create-category" class="submit_button">Create new category</a>
+  </div>
 </form>
 {% endblock body %}
 {% block return_text scoped %}Sign out{% endblock return_text %}

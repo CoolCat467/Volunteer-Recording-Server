@@ -29,7 +29,9 @@
   </ul>
 </div>
 <br>
-{{ super() -}}
+<div class="button_group">
+  {{ super() -}}
+</div>
 {% endblock body %}
 {% block return_text scoped %}Sign out{% endblock return_text %}
 {% block return_link scoped %}/admin/signout{% endblock return_link %}
