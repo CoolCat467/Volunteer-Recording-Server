@@ -2663,6 +2663,8 @@ async def check_missing_stamps_all_records() -> None:
         await write_databases()
         print("Save complete.")
 
+    add_unresolved_events_to_cache()
+
 
 async def async_run_server(
     serve_partial: partial[Coroutine[Any, Any, None]],
@@ -2690,8 +2692,6 @@ async def async_run_server(
             nursery.start_soon(background_write_database)
             nursery.start_soon(background_auto_close_intervals_midnight)
             nursery.start_soon(check_missing_stamps_all_records)
-
-            add_unresolved_events_to_cache()
 
 
 def run_server(
