@@ -13,11 +13,26 @@ On default, the web server is hosted on port `3004`.
 This can be changed in the configuration file (more info below)
 
 
+## Setup from Scratch
+- Install Python from [python.org](https://www.python.org/downloads/)
+  - Make sure Python is on the system PATH.
+- If you don't want download the project zip file and unpack it, install git.
+  - On Linux, its usually installed by default, but if not use your
+  system's package manager.
+  - On MacOS, you probably want to use homebrew to install it.
+  - On anything else, use [git-scm](https://git-scm.com/install/).
+
+For any of the steps above, a quick internet search can probably tell
+you any answer you need if you have questions.
+
+
 ## Setup
 Create a file named `.env` and set up the cookie secret.
 ```
 COOKIE_SECRET=Do-not-use-this-example-key
 ```
+If you downloaded the zip file and unpacked it, this should be in the
+same folder.
 
 
 ## Running via Docker
@@ -38,6 +53,11 @@ address, use `127.0.0.1:8000` to view the site.
 ```console
 pip install git+https://github.com/CoolCat467/Volunteer-Recording-Server.git
 ```
+If you downloaded the zip file, do
+```console
+pip install -e .
+```
+from within the unpacked folder.
 
 
 ## Run
@@ -57,6 +77,18 @@ administrator user named `Admin` with the last four phone number digits
 password as soon as possible to something more secure. You can change
 this information in the admin edit users panel.
 
+Please note that by design, almost all records are immutable and
+append-only save a few exceptions.
+
+If a user forgot to check in or out, only perform the action they are
+currently trying to do. Ie if they forgot to check in, only perform
+checkout. Do not check in and then checkout. If you do a check in and
+then a checkout, administrators cannot modify the time of the check in
+event. If instead the user only the checkout action, the system will
+realize a matching check in entry is missing and will create one
+automatically with a flag that an administrator needs to review and
+resolve it.
+
 
 ## Configuration
 The main configuration file is saved in a folder controlled by
@@ -72,7 +104,7 @@ volunteer_recording_server --create-default-config
 ```
 
 Important: When you run this command, the new configuration can
-overwrite existing configuration files!
+overwrite existing configuration files if they exist!
 
 
 ## Enabling SSL Support
@@ -93,8 +125,7 @@ install -e .[ssl_certs]`).
 5) Either run certbot from duckdns plugin's README or run
 [/scripts/cert_create.sh](https://github.com/CoolCat467/Volunteer-Recording-Server/blob/main/scripts/cert_create.sh)
 with your details.
-6) Setup autorenewal from [certbot
-wiki](https://eff-certbot.readthedocs.io/en/latest/using.html#setting-up-automated-renewal)
+6) Setup autorenewal from [certbot wiki](https://eff-certbot.readthedocs.io/en/latest/using.html#setting-up-automated-renewal)
 or look at
 [/scripts/cert_renew.sh](https://github.com/CoolCat467/Volunteer-Recording-Server/blob/main/scripts/cert_renew.sh)
 7) Uncomment SSL lines in the webserver configuration file (see section
