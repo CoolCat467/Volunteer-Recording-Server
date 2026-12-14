@@ -2238,11 +2238,11 @@ def modify_user(
     # Apply changes
     user_db[user_id] = user_db[user_id].get_modified_copy(**changes)
 
-    assert (
-        "is_admin"
-        in database_bridge.UserRecordKwargs.__optional_keys__
-        | database_bridge.UserRecordKwargs.__readonly_keys__
-    )
+    # assert (
+    #     "is_admin"
+    #     in database_bridge.UserRecordKwargs.__optional_keys__
+    #     | database_bridge.UserRecordKwargs.__readonly_keys__
+    # )
     new_is_admin = changes.get("is_admin")
     if new_is_admin is None or new_is_admin:
         return
@@ -2254,7 +2254,7 @@ def modify_user(
 
     # Delete session entries if they exist
     session_db = APP_DATA["session"]
-    while True:
+    for _ in range(len(session_db.sessions)):
         session_record = session_db.find_session_user_id(user_id)
         if session_record is None:
             break
@@ -2553,16 +2553,25 @@ def create_user_console() -> int:
     return user_id
 
 
-def add_unresolved_events_to_cache() -> None:
+def create_new_admin_from_console() -> int:
+    """Return user id from creating a new admin user from user input."""
+    user_id = create_user_console()
+    password = input("Enter password: ")
+    grant_admin_privileges(user_id, password)
+    return user_id
+
+
+async def add_unresolved_events_to_cache() -> None:
     """Add all unresolved events to the unresolved cache."""
     calendar_db = APP_DATA["calendar"]
     unresolved_cache = APP_DATA["unresolved_cache"]
 
     for user_id, event in calendar_db.yield_all_unresolved_events():
         unresolved_cache.add_event(user_id, event)
+        await trio.lowlevel.checkpoint()
 
 
-async def read_databases() -> None:
+async def load_databases() -> None:
     """Read all database files into memory.
 
     Mostly a debug tool, use a with block instead please.
@@ -2643,6 +2652,8 @@ async def background_auto_close_intervals_midnight(
 
 async def check_missing_stamps_all_records() -> None:
     """Close all currently open intervals where the server wasn't running for auto close."""
+    await add_unresolved_events_to_cache()
+
     print("Checking for end of day missing stamps for all records...")
 
     calendar_db = APP_DATA["calendar"]
@@ -2662,8 +2673,6 @@ async def check_missing_stamps_all_records() -> None:
         )
         await write_databases()
         print("Save complete.")
-
-    add_unresolved_events_to_cache()
 
 
 async def async_run_server(
