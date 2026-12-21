@@ -2741,8 +2741,20 @@ def run_server(
                 "worker_class": "trio",
             },
         )
-        # Make sure address is in bind
 
+        certfile = config.get("certfile")
+        if isinstance(certfile, str):
+            certfile_path = Path(certfile).absolute()
+            if certfile_path.exists():
+                certfile_path.chmod(0o666)
+
+        keyfile = config.get("keyfile")
+        if isinstance(keyfile, str):
+            keyfile_path = Path(keyfile).absolute()
+            if keyfile_path.exists():
+                keyfile_path.chmod(0o666)
+
+        # Make sure address is in bind
         if insecure_bind_port is not None:
             raw_bound = config.get("insecure_bind", [])
             if not isinstance(raw_bound, Iterable):
