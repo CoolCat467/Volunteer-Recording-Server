@@ -83,10 +83,10 @@ If a user forgot to check in or out, only perform the action they are
 currently trying to do. Ie if they forgot to check in, only perform
 checkout. Do not check in and then checkout. If you do a check in and
 then a checkout, administrators cannot modify the time of the check in
-event. If instead the user only the checkout action, the system will
-realize a matching check in entry is missing and will create one
+event. If instead the user only performs the checkout action, the system
+will realize a matching check in entry is missing and will create one
 automatically with a flag that an administrator needs to review and
-resolve it.
+resolve this new automatically-added event.
 
 
 ## Configuration
