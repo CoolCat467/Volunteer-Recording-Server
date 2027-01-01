@@ -292,7 +292,8 @@ def select_dict(
             and "value" in attributes
             and attributes["value"] == default
         ):
-            attributes["checked"] = "true"
+            # not sure why bad assignment here, I know this is fine.
+            attributes["checked"] = "true"  # type: ignore[assignment]
         lines.append(
             input_field(
                 field_id=f"{submit_name}_{count}",

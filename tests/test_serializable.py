@@ -4,7 +4,7 @@ import dataclasses
 import json
 from typing import TYPE_CHECKING
 
-import orjson
+import meteorjson
 import pytest
 
 from volunteer_recording.serializable import (
@@ -56,14 +56,14 @@ class ItemMappingDatabase(MappingDatabase[int, Item]):
 
     def serialize(self) -> bytes:
         """Return serialized data to write to file."""
-        return orjson.dumps(
+        return meteorjson.dumps(
             self.data,
             default=self.serialize_default,
-            option=orjson.OPT_APPEND_NEWLINE
-            | orjson.OPT_UTC_Z
-            | orjson.OPT_NAIVE_UTC
-            | orjson.OPT_PASSTHROUGH_DATACLASS
-            | orjson.OPT_NON_STR_KEYS,
+            option=meteorjson.OPT_APPEND_NEWLINE
+            | meteorjson.OPT_UTC_Z
+            | meteorjson.OPT_NAIVE_UTC
+            | meteorjson.OPT_PASSTHROUGH_DATACLASS
+            | meteorjson.OPT_NON_STR_KEYS,
         )
 
 

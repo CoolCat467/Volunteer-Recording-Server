@@ -37,7 +37,7 @@ from collections.abc import (
 )
 from typing import TYPE_CHECKING, Any, NamedTuple, Self, cast, overload
 
-import orjson
+import meteorjson
 import trio
 
 if TYPE_CHECKING:
@@ -62,7 +62,7 @@ class Serializable[T](trio.abc.AsyncResource):
 
     def deserialize(self, data: bytes) -> Any:
         """Return value from deserializing data."""
-        return orjson.loads(data)
+        return meteorjson.loads(data)
 
     async def load(self) -> None:
         """Load data from path."""
@@ -97,13 +97,13 @@ class Serializable[T](trio.abc.AsyncResource):
 
     def serialize(self) -> bytes:
         """Return serialized data to write to file."""
-        return orjson.dumps(
+        return meteorjson.dumps(
             self.data,
             default=self.serialize_default,
-            option=orjson.OPT_APPEND_NEWLINE
-            | orjson.OPT_UTC_Z
-            | orjson.OPT_NAIVE_UTC
-            | orjson.OPT_PASSTHROUGH_DATACLASS,
+            option=meteorjson.OPT_APPEND_NEWLINE
+            | meteorjson.OPT_UTC_Z
+            | meteorjson.OPT_NAIVE_UTC
+            | meteorjson.OPT_PASSTHROUGH_DATACLASS,
         )
 
     async def write_file(self) -> None:

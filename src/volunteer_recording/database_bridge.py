@@ -41,7 +41,7 @@ from typing import (
     Unpack,
 )
 
-import orjson
+import meteorjson
 import trio
 
 from volunteer_recording import security
@@ -739,15 +739,15 @@ class CalendarDatabase(Database[Calendar]):
         return Calendar.deserialize(entry)
 
     def serialize(self) -> bytes:  # noqa: D102
-        return orjson.dumps(
+        return meteorjson.dumps(
             self.data,
             default=self.serialize_default,
-            option=orjson.OPT_APPEND_NEWLINE
-            | orjson.OPT_UTC_Z
-            | orjson.OPT_NAIVE_UTC
-            | orjson.OPT_OMIT_MICROSECONDS
-            | orjson.OPT_NON_STR_KEYS
-            | orjson.OPT_PASSTHROUGH_DATACLASS,
+            option=meteorjson.OPT_APPEND_NEWLINE
+            | meteorjson.OPT_UTC_Z
+            | meteorjson.OPT_NAIVE_UTC
+            | meteorjson.OPT_OMIT_MICROSECONDS
+            | meteorjson.OPT_NON_STR_KEYS
+            | meteorjson.OPT_PASSTHROUGH_DATACLASS,
         )
 
     def yield_all_unresolved_events(
@@ -814,9 +814,9 @@ class PasswordDatabase(MappingDatabase[int, str]):
         return entry
 
     def serialize(self) -> bytes:  # noqa: D102
-        return orjson.dumps(
+        return meteorjson.dumps(
             self.data,
-            option=orjson.OPT_APPEND_NEWLINE | orjson.OPT_NON_STR_KEYS,
+            option=meteorjson.OPT_APPEND_NEWLINE | meteorjson.OPT_NON_STR_KEYS,
         )
 
     def set_password(self, user_id: int, new_password: str) -> None:
